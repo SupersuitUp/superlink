@@ -1,0 +1,161 @@
+{
+  "standard": "https://hypercontext.wiki/standards/superlink/v1",
+  "note": "The same send from a page host, where the token is /<page>?r=<rid>.<sig> and the host keeps the recipients row.",
+  "host": "page-host",
+  "owner": "holon:sender",
+  "page": {
+    "route": "/a/compounding-notes",
+    "forward": "signed-in"
+  },
+  "links": [
+    {
+      "rid": "k3v9q2m7x1ra",
+      "kind": "personal",
+      "parent": null,
+      "path": "/a/compounding-notes?r=k3v9q2m7x1ra.ALYYJ9P0VDuSQeAiqs0unw",
+      "label_from": "sender-records",
+      "reports_to": "holon:sender",
+      "made": {
+        "actor": "agent",
+        "authority": "the sender's request in the session that drafted this send",
+        "at": "2026-10-27T14:55:00Z"
+      }
+    },
+    {
+      "rid": "h8w4n6c2p5zt",
+      "kind": "thread",
+      "parent": null,
+      "path": "/a/compounding-notes?r=h8w4n6c2p5zt.k8RQk68VRtw0MRGYfWcjBs",
+      "label_from": "sender-records",
+      "reports_to": "holon:sender",
+      "made": {
+        "actor": "person",
+        "authority": "sent by hand",
+        "at": "2026-10-27T14:56:00Z"
+      }
+    },
+    {
+      "rid": "r2d7j9b4y6qe",
+      "kind": "forward",
+      "parent": "k3v9q2m7x1ra",
+      "path": "/a/compounding-notes?r=r2d7j9b4y6qe.oENfkMpnY2ILOw8WWVl2UD",
+      "reports_to": "holon:sender",
+      "made": {
+        "actor": "reader of k3v9q2m7x1ra",
+        "authority": "the forward control on the page",
+        "at": "2026-10-27T16:00:00Z",
+        "signed_in": true
+      }
+    }
+  ],
+  "send": {
+    "sent_at": "2026-10-27T15:00:00Z",
+    "approval": [
+      {
+        "rid": "k3v9q2m7x1ra",
+        "can_forward": true,
+        "sign_in_to_comment": false,
+        "expires": null,
+        "opens_seen": true
+      },
+      {
+        "rid": "h8w4n6c2p5zt",
+        "can_forward": true,
+        "sign_in_to_comment": true,
+        "expires": null,
+        "opens_seen": true
+      }
+    ]
+  },
+  "events": [
+    {
+      "type": "mint",
+      "rid": "k3v9q2m7x1ra",
+      "label": "reader-a",
+      "at": "2026-10-27T14:55:00Z"
+    },
+    {
+      "type": "mint",
+      "rid": "h8w4n6c2p5zt",
+      "label": "thread-b",
+      "at": "2026-10-27T14:56:00Z"
+    },
+    {
+      "type": "read",
+      "rid": "k3v9q2m7x1ra",
+      "device": "d0",
+      "route": "/a/compounding-notes",
+      "at": "2026-10-27T14:58:00Z",
+      "sign_in_required": false,
+      "served": true,
+      "counted": false
+    },
+    {
+      "type": "read",
+      "rid": "k3v9q2m7x1ra",
+      "device": "d1",
+      "route": "/a/compounding-notes",
+      "at": "2026-10-27T15:10:00Z",
+      "sign_in_required": false,
+      "served": true,
+      "counted": true
+    },
+    {
+      "type": "act",
+      "rid": "k3v9q2m7x1ra",
+      "action": "comment",
+      "device": "d1",
+      "at": "2026-10-27T15:12:00Z",
+      "signed_in": false
+    },
+    {
+      "type": "read",
+      "rid": "h8w4n6c2p5zt",
+      "device": "d2",
+      "route": "/a/compounding-notes",
+      "at": "2026-10-27T15:20:00Z",
+      "sign_in_required": false,
+      "served": true,
+      "counted": true
+    },
+    {
+      "type": "act",
+      "rid": "h8w4n6c2p5zt",
+      "action": "comment",
+      "device": "d2",
+      "at": "2026-10-27T15:25:00Z",
+      "signed_in": true
+    },
+    {
+      "type": "mint",
+      "rid": "r2d7j9b4y6qe",
+      "label": "forwarded by reader-a",
+      "at": "2026-10-27T16:00:00Z"
+    },
+    {
+      "type": "read",
+      "rid": "r2d7j9b4y6qe",
+      "device": "d3",
+      "route": "/a/compounding-notes",
+      "at": "2026-10-27T16:05:00Z",
+      "sign_in_required": false,
+      "served": true,
+      "counted": true
+    },
+    {
+      "type": "read",
+      "rid": "h8w4n6c2p5zt",
+      "device": "d4",
+      "route": "/a/compounding-notes",
+      "at": "2026-10-27T18:30:00Z",
+      "served": false,
+      "counted": false
+    }
+  ],
+  "shut": [
+    {
+      "rid": "h8w4n6c2p5zt",
+      "at": "2026-10-27T18:00:00Z"
+    }
+  ]
+}

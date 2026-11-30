@@ -1,0 +1,125 @@
+{
+  "standard": "https://hypercontext.wiki/standards/superlink/v2",
+  "note": "FAILS wire:entropy: the first link's token is 12 base62 characters, 12 x log2(62) = 71.4 bits, under the 96 the stored-token form needs",
+  "host": "stored-token",
+  "token_alphabet": "base62",
+  "owner": "holon:sender",
+  "page": {
+    "route": "/honest-primer-on-ai",
+    "forward": "off"
+  },
+  "links": [
+    {
+      "rid": "qTIa11Gm5uq0",
+      "kind": "personal",
+      "parent": null,
+      "path": "/s/qTIa11Gm5uq0",
+      "label_from": "sender-records",
+      "reports_to": "holon:sender",
+      "made": {
+        "actor": "agent",
+        "authority": "the sender's request to share this book with one reader",
+        "at": "2026-12-01T10:00:00Z"
+      }
+    },
+    {
+      "rid": "EVpF1Hu2PIT66RKv6Umt",
+      "kind": "personal",
+      "parent": null,
+      "path": "/s/EVpF1Hu2PIT66RKv6Umt",
+      "label_from": "sender-records",
+      "reports_to": "holon:sender",
+      "made": {
+        "actor": "person",
+        "authority": "minted by hand on the shelf",
+        "at": "2026-12-01T10:05:00Z"
+      }
+    }
+  ],
+  "send": {
+    "sent_at": "2026-12-01T11:00:00Z",
+    "approval": [
+      {
+        "rid": "qTIa11Gm5uq0",
+        "can_forward": false,
+        "sign_in_to_comment": false,
+        "expires": null,
+        "opens_seen": true
+      },
+      {
+        "rid": "EVpF1Hu2PIT66RKv6Umt",
+        "can_forward": false,
+        "sign_in_to_comment": false,
+        "expires": "2026-12-31T00:00:00Z",
+        "opens_seen": true
+      }
+    ]
+  },
+  "events": [
+    {
+      "type": "mint",
+      "rid": "qTIa11Gm5uq0",
+      "label": "reader-a",
+      "at": "2026-12-01T10:00:00Z"
+    },
+    {
+      "type": "mint",
+      "rid": "EVpF1Hu2PIT66RKv6Umt",
+      "label": "reader-b",
+      "at": "2026-12-01T10:05:00Z"
+    },
+    {
+      "type": "read",
+      "rid": "qTIa11Gm5uq0",
+      "device": "d0",
+      "route": "/honest-primer-on-ai",
+      "at": "2026-12-01T10:30:00Z",
+      "sign_in_required": false,
+      "served": true,
+      "counted": false
+    },
+    {
+      "type": "read",
+      "rid": "qTIa11Gm5uq0",
+      "device": "d1",
+      "route": "/honest-primer-on-ai",
+      "at": "2026-12-01T12:00:00Z",
+      "sign_in_required": false,
+      "served": true,
+      "counted": true
+    },
+    {
+      "type": "act",
+      "rid": "qTIa11Gm5uq0",
+      "action": "comment",
+      "device": "d1",
+      "at": "2026-12-01T12:10:00Z",
+      "signed_in": false
+    },
+    {
+      "type": "read",
+      "rid": "EVpF1Hu2PIT66RKv6Umt",
+      "device": "d2",
+      "route": "/honest-primer-on-ai",
+      "at": "2026-12-01T12:30:00Z",
+      "sign_in_required": false,
+      "served": true,
+      "counted": true
+    },
+    {
+      "type": "read",
+      "rid": "EVpF1Hu2PIT66RKv6Umt",
+      "device": "d3",
+      "route": "/honest-primer-on-ai",
+      "at": "2026-12-01T14:00:00Z",
+      "served": false,
+      "counted": false
+    }
+  ],
+  "shut": [
+    {
+      "rid": "EVpF1Hu2PIT66RKv6Umt",
+      "at": "2026-12-01T13:00:00Z"
+    }
+  ]
+}

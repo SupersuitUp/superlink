@@ -1,0 +1,59 @@
+{
+  "name": "@supersuit/superlink",
+  "version": "0.1.0",
+  "description": "Superlinks: links made for one reader that know who they were made for. Both wire forms of the superlink standard (signed for hosts with no database, stored-token for hosts with one), shutting a link with everything passed on below it, the four lines a sender sees before sending, the record export, and the standard's checker.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.mjs"
+    },
+    "./signed.mjs": "./src/signed.mjs",
+    "./check": {
+      "types": "./src/index.d.ts",
+      "default": "./src/check.mjs"
+    },
+    "./v1.json": "./src/v1.json",
+    "./v2.json": "./src/v2.json",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "superlink-check": "bin/superlink-check.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "smoke": "node scripts/packed-smoke.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SupersuitUp/superlink.git"
+  },
+  "homepage": "https://standards.supersuit.co/superlink/v2",
+  "bugs": {
+    "url": "https://github.com/SupersuitUp/superlink/issues"
+  },
+  "keywords": [
+    "superlink",
+    "share-link",
+    "hmac",
+    "edge",
+    "standard"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

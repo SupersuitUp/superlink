@@ -1,0 +1,55 @@
+{
+  "manifest_version": 1,
+  "standard": "https://hypercontext.wiki/standards/superlink/v1",
+  "kind": "superlink",
+  "version": 1,
+  "title": "A superlink: a link made for one reader or one thread",
+  "status": "superseded",
+  "superseded_by": "https://hypercontext.wiki/standards/superlink/v2",
+  "latest": "https://hypercontext.wiki/standards/superlink",
+  "record": {
+    "path": "one JSON record per send, kept by the sender",
+    "format": "json"
+  },
+  "header": {
+    "required": ["standard", "host", "owner", "page", "links", "send", "events"],
+    "keys": {
+      "standard": { "const": "https://hypercontext.wiki/standards/superlink/v1" },
+      "host": { "enum": ["wiki", "page-host"] },
+      "owner": { "type": "string" },
+      "page": { "type": "object" },
+      "links": { "type": "array" },
+      "send": { "type": "object" },
+      "events": { "type": "array" },
+      "shut": { "type": "array" },
+      "secret": { "type": "string" }
+    }
+  },
+  "validator": null,
+  "checked_by": {
+    "package": "standards/superlink/check.mjs in the hypercontext-wiki repository",
+    "implements_since": "2026-10-28",
+    "check": "node standards/superlink/check.mjs <record.json | folder> --json",
+    "backfill": null,
+    "note": "No package checks a whole superlink record yet. This checker proves every rule against a recorded send, and checks the wiki token with the same verifySuperlink the wiki edge runs."
+  },
+  "codes": [
+    { "code": "record:parse", "level": "error", "means": "the file is not one JSON object", "fix": "write the record as one JSON object" },
+    { "code": "self-doc:missing", "level": "error", "means": "the record names no standard, the unversioned address, or another kind's", "fix": "add standard: https://hypercontext.wiki/standards/superlink/v1" },
+    { "code": "self-doc:version", "level": "error", "means": "the record names a superlink version this checker does not implement", "fix": "name v1, or check it with the checker for the version it names" },
+    { "code": "superlink:identity-typed", "level": "error", "means": "rule 1: a personal link's label came from somewhere other than the sender's records, such as the reader typing it", "fix": "take the label from the sender's own records at mint, never from the reader" },
+    { "code": "superlink:name-in-link", "level": "error", "means": "rule 2: a name rode with the link: on the link itself, inside its path, or on any event but the mint", "fix": "carry the opaque id only; keep the id-to-person map in the sender's mint event" },
+    { "code": "superlink:provenance", "level": "error", "means": "rule 3: a link does not record its actor, its authority and when it was made", "fix": "record made.actor, made.authority (with a link to it where one exists) and made.at; an agent with no request it can point to does not mint" },
+    { "code": "superlink:read-wall", "level": "error", "means": "rule 4: a read through a valid link was asked to sign in, or opened a page other than its one page", "fix": "serve the link's one page to any holder with no sign-in, and nothing else" },
+    { "code": "superlink:act-unsigned", "level": "error", "means": "rule 5: a comment, save or forward through a thread link or a forward link happened without signing in", "fix": "ask for sign-in at the moment of acting on any link but a personal one" },
+    { "code": "superlink:forward-setting", "level": "error", "means": "rule 6: the page's forward setting is not off, signed-in or open, or a forward broke it (made under off, made under signed-in by a reader who had not signed in, or naming no link it came from)", "fix": "set forward to off, signed-in or open, and mint forwards only as that setting allows, each naming its parent" },
+    { "code": "superlink:forward-outlives", "level": "error", "means": "rule 7: a link served a read after it, or any link it was forwarded from, was shut", "fix": "refuse every link whose id or any ancestor's id is on the shut list" },
+    { "code": "superlink:send-unseen", "level": "error", "means": "rule 8: the sender's approval did not show, for some link, whether its reader can pass it on, signs in to comment, when it expires, and that opens are seen", "fix": "show all four for every link in the approval before the send" },
+    { "code": "superlink:prerender-counted", "level": "error", "means": "rule 9: a device that opened the link before the send was marked had a visit counted as the reader's", "fix": "set aside every visit from a device whose first open came before the send" },
+    { "code": "superlink:holon-crossed", "level": "error", "means": "rule 10: a link reports what it learns to a holon other than the one that minted it", "fix": "report a link's reads to the minting holon's own store" },
+    { "code": "wire:shape", "level": "error", "means": "the link is not shaped like a superlink for its host", "fix": "a wiki link is /s/<rid>.<parent>.<f><exp>.<sig>/<route>; a page-host link is /<page>?r=<rid>.<sig>" },
+    { "code": "wire:signature", "level": "error", "means": "the wiki token's signature does not cover its route, id, parent, setting and expiry under the share secret", "fix": "mint the link again with mintSuperlink; never edit a signed path by hand" },
+    { "code": "wire:claims", "level": "error", "means": "a genuinely signed token disagrees with the record: another id, parent, forward setting or route", "fix": "mint the link from the record's own id, parent, page setting and route" }
+  ],
+  "umbrella": "node standards/superlink/check.mjs standards/superlink/examples --json"
+}
