@@ -69,18 +69,29 @@ function superlinkNewRid() {
 
 const superlinkBody = (route, rid, parent, flag, exp) => `${route}\n${rid}.${parent}.${flag}${exp}`;
 
-/** A new superlink to one route: { rid, path }. Null with no secret or an unshareable route.
- *  opts: { forward: 'off'|'signed-in'|'open', parent?: rid, expires?: Date } */
-export async function mintSuperlink(secret, route, opts = {}) {
+/** The path of the link with this rid, parent, setting and expiry: the same bytes mintSuperlink made, so a
+ *  host or an export rebuilds a link from its record and never stores the token. Null with no secret, an
+ *  unshareable route, or a rid or parent outside the form. opts: { rid, parent?, forward, expires?: Date } */
+export async function signSuperlink(secret, route, opts = {}) {
   const canonical = canonicalRoute(route);
-  if (!secret || canonical === null) return null;
-  const rid = superlinkNewRid();
-  const parent = opts.parent && SUPERLINK_RID.test(opts.parent) ? opts.parent : '0';
+  if (!secret || canonical === null || !SUPERLINK_RID.test(opts.rid ?? '')) return null;
+  if (opts.parent != null && !SUPERLINK_RID.test(opts.parent)) return null;
+  const parent = opts.parent ?? '0';
   const exp = opts.expires ? Math.floor(opts.expires.getTime() / 1000).toString(36) : '0';
   const flag = SUPERLINK_FLAG[opts.forward] ?? 'n';
-  const sig = await superlinkSign(secret, superlinkBody(canonical, rid, parent, flag, exp));
-  const token = `${rid}.${parent}.${flag}${exp}.${sig}`;
-  return { rid, path: canonical === '/' ? `${SHARE_PREFIX}${token}` : `${SHARE_PREFIX}${token}${canonical}` };
+  const sig = await superlinkSign(secret, superlinkBody(canonical, opts.rid, parent, flag, exp));
+  const token = `${opts.rid}.${parent}.${flag}${exp}.${sig}`;
+  return canonical === '/' ? `${SHARE_PREFIX}${token}` : `${SHARE_PREFIX}${token}${canonical}`;
+}
+
+/** A new superlink to one route: { rid, path }. Null with no secret or an unshareable route.
+ *  opts: { forward: 'off'|'signed-in'|'open', parent?: rid, expires?: Date }. A parent outside the form is
+ *  dropped, as the wiki always did. */
+export async function mintSuperlink(secret, route, opts = {}) {
+  if (!secret || canonicalRoute(route) === null) return null;
+  const rid = superlinkNewRid();
+  const parent = opts.parent && SUPERLINK_RID.test(opts.parent) ? opts.parent : null;
+  return { rid, path: await signSuperlink(secret, route, { ...opts, rid, parent }) };
 }
 
 /** /s/<token>/<route> -> { rid, parent, flag, exp, sig, route }, or null when it is not shaped like one. */

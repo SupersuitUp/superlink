@@ -7,6 +7,7 @@ export const MAX_FORWARD_DEPTH: number;
 export const SUPERLINK_RID: RegExp;
 export function canonicalRoute(input: string): string | null;
 export function mintSuperlink(secret: string, route: string, opts: { forward: ForwardMode; parent?: string; expires?: Date }): Promise<{ rid: string; path: string } | null>;
+export function signSuperlink(secret: string, route: string, opts: { rid: string; parent?: string | null; forward: ForwardMode; expires?: Date }): Promise<string | null>;
 export function parseSuperlink(pathname: string): { rid: string; parent: string; flag: string; exp: string; sig: string; route: string } | null;
 export type SuperlinkVerdict =
   | { state: 'open'; route: string; rid: string; parent: string | null; forward: ForwardMode }

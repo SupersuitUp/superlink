@@ -90,3 +90,12 @@ test('a chain deeper than the bound, or a loop, fails closed', async () => {
   assert.equal((await verifySuperlink(S, leaf.path, { now: NOW, parents: deep(MAX_FORWARD_DEPTH + 1) })).state, 'shut');
   assert.equal((await verifySuperlink(S, leaf.path, { now: NOW, parents: { p00000000001: 'p00000000002', p00000000002: 'p00000000001' } })).state, 'shut');
 });
+
+test('signSuperlink rebuilds the exact path of a link from its record, so an export never stores a token', async () => {
+  const { signSuperlink } = await import('../src/signed.mjs');
+  const m = await mintSuperlink(S, '/library/a-book', { forward: 'signed-in', parent: 'abcdefabcdef', expires: new Date(NOW + 86_400_000) });
+  const p = parseSuperlink(m.path);
+  const again = await signSuperlink(S, '/library/a-book', { rid: m.rid, parent: 'abcdefabcdef', forward: 'signed-in', expires: new Date(parseInt(p.exp, 36) * 1000) });
+  assert.equal(again, m.path);
+  assert.equal(await signSuperlink(S, '/library/a-book', { rid: 'NotLower1234', forward: 'off' }), null, 'a rid outside the form is refused');
+});

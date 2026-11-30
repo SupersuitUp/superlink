@@ -4,7 +4,7 @@
 
 The first release. One package for every superlink host and the standard's checker.
 
-- The signed form, moved from `@supersuit/docusaurus-preset-wiki` with the same behaviour, so every link a wiki already sent still verifies.
+- The signed form, moved from `@supersuit/docusaurus-preset-wiki` with the same behaviour, so every link a wiki already sent still verifies. `signSuperlink` rebuilds a link from its record, so an export never stores a token.
 - The stored-token form: `mintStoredToken` (uniform, at least 96 bits, refuses less), `tokenBits`, `parseStoredPath`.
 - `shutWithDescendants` and `isChainShut` for rule 7.
 - `approvalLines` and `approvalRow` for rule 8.
