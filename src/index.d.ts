@@ -25,6 +25,8 @@ export function parseStoredPath(path: string): { prefix: string; token: string }
 export function shutWithDescendants(rid: string, links: ReadonlyArray<{ rid: string; parent?: string | null }> | Readonly<Record<string, string>>): string[];
 export function isChainShut(rid: string, parent: string | null, shut: readonly string[], parents?: Readonly<Record<string, string>>): boolean;
 
+export function liveShutList(o: { url: string | undefined; item: string; floor?: readonly string[]; cacheMs?: number; fetch?: typeof fetch; now?: () => number }): () => Promise<{ list: string[]; source: 'live' | 'floor' }>;
+
 // Rule 8.
 export function approvalLines(o: { forward: ForwardMode; expires: string | null; signInToComment?: boolean; commentNote?: string; seenNote?: string }): string[];
 export function approvalRow(rid: string, o: { forward: ForwardMode; expires: string | null; signInToComment?: boolean }): { rid: string; can_forward: boolean; sign_in_to_comment: boolean; expires: string | null; opens_seen: true };

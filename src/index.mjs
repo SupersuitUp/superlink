@@ -3,6 +3,7 @@
 export * from './signed.mjs';
 export * from './stored.mjs';
 export * from './shut.mjs';
+export * from './live-shut.mjs';
 export * from './approval.mjs';
 export * from './record.mjs';
 export { CODES, V2_ONLY, STANDARD, STANDARDS, checkRecord, checkFile, jsonFiles } from './check.mjs';

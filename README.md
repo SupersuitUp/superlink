@@ -22,7 +22,7 @@ Node 20 or later. ESM only. No dependencies. The signed form uses Web Crypto onl
 ## Use
 
 ```js
-import { mintSuperlink, verifySuperlink, mintStoredToken, shutWithDescendants, approvalLines, superlinkRecord, checkRecord } from '@supersuit/superlink';
+import { mintSuperlink, verifySuperlink, liveShutList, mintStoredToken, shutWithDescendants, approvalLines, superlinkRecord, checkRecord } from '@supersuit/superlink';
 
 // The signed form: mint at send time, verify at the edge with no database.
 const link = await mintSuperlink(secret, '/library/a-book', { forward: 'signed-in' });
@@ -31,6 +31,9 @@ const verdict = await verifySuperlink(secret, link.path, { shut, parents });
 
 // The stored-token form: 20 base62 characters (about 119 bits) by default. It refuses under 96 bits.
 const token = mintStoredToken();
+
+// Rule 7, with no deploy: read the shut list from a live store at the edge.
+const shutList = liveShutList({ url: process.env.EDGE_CONFIG, item: 'wiki_shut', floor: committedShut });
 
 // Rule 7: shut a link and every link passed on below it.
 const rids = shutWithDescendants(rid, forwards); // forwards: [{ rid, parent }] or { rid: parent }
