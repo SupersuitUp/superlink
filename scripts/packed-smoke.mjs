@@ -12,7 +12,7 @@ const scratch = mkdtempSync(join(tmpdir(), 'superlink-smoke-'));
 try {
   const [packed] = JSON.parse(execFileSync('npm', ['pack', '--json', '--pack-destination', scratch], { cwd: root, encoding: 'utf8' }));
   const files = packed.files.map((f) => f.path).sort();
-  const allowed = /^(src\/[a-z0-9]+\.(mjs|d\.ts|json)|bin\/superlink-check\.mjs|README\.md|CHANGELOG\.md|LICENSE|package\.json)$/;
+  const allowed = /^(src\/[a-z0-9-]+\.(mjs|d\.ts|json)|bin\/superlink-check\.mjs|README\.md|CHANGELOG\.md|LICENSE|package\.json)$/;
   const stray = files.filter((f) => !allowed.test(f));
   if (stray.length) throw new Error(`the tarball carries files outside the allow-list: ${stray.join(', ')}`);
   for (const need of ['src/index.mjs', 'src/signed.mjs', 'src/check.mjs', 'src/index.d.ts', 'bin/superlink-check.mjs']) {
